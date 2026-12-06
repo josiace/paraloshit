@@ -1,0 +1,21 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+staticfiles/
+
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins*
+*.iml
+
+# IDE
+.idea/
+.vscode/
+
+# Système
+.DS_Store
