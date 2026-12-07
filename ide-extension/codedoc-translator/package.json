@@ -1,0 +1,128 @@
+{
+  "name": "codedoc-translator",
+  "displayName": "Code Doc Translator",
+  "description": "Traduit les infobulles (docstrings, paramètres, retours) des méthodes et fonctions dans la langue de votre choix.",
+  "version": "0.1.0",
+  "publisher": "josiace",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/josiace/paraloshit"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Education"
+  ],
+  "keywords": [
+    "traduction",
+    "translation",
+    "docstring",
+    "hover",
+    "education"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeDocTranslator.toggle",
+        "title": "Code Doc Translator : activer / désactiver la traduction",
+        "category": "Code Doc Translator"
+      }
+    ],
+    "configuration": {
+      "title": "Code Doc Translator",
+      "properties": {
+        "codeDocTranslator.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Activer la traduction des infobulles."
+        },
+        "codeDocTranslator.targetLanguage": {
+          "type": "string",
+          "default": "fr",
+          "enum": [
+            "fr",
+            "en",
+            "es",
+            "de",
+            "pt",
+            "ar",
+            "it",
+            "nl",
+            "ru",
+            "tr",
+            "zh",
+            "ja",
+            "ko",
+            "hi"
+          ],
+          "description": "Langue cible de la traduction (code ISO 639-1)."
+        },
+        "codeDocTranslator.provider": {
+          "type": "string",
+          "default": "mymemory",
+          "enum": [
+            "mymemory",
+            "libretranslate"
+          ],
+          "enumDescriptions": [
+            "MyMemory (gratuit, sans clé API, ~5000 caractères/jour)",
+            "LibreTranslate (auto-hébergeable, clé API optionnelle)"
+          ],
+          "description": "Service de traduction utilisé."
+        },
+        "codeDocTranslator.libreTranslateUrl": {
+          "type": "string",
+          "default": "https://libretranslate.com",
+          "description": "URL du serveur LibreTranslate (si provider = libretranslate)."
+        },
+        "codeDocTranslator.apiKey": {
+          "type": "string",
+          "default": "",
+          "description": "Clé API optionnelle pour LibreTranslate."
+        },
+        "codeDocTranslator.languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "python",
+            "javascript",
+            "typescript",
+            "typescriptreact",
+            "javascriptreact",
+            "java",
+            "kotlin",
+            "dart",
+            "csharp",
+            "go",
+            "rust",
+            "php",
+            "ruby",
+            "c",
+            "cpp",
+            "swift"
+          ],
+          "description": "Identifiants de langage des fichiers où la traduction est active."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.19.130",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.4.5"
+  }
+}
