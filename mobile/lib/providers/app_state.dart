@@ -19,6 +19,8 @@ class AppState extends ChangeNotifier {
 
   bool restoring = true;
   bool isOnline = true;
+
+  bool get isLoggedIn => api.hasToken;
   bool syncing = false;
   DateTime? lastSync;
   String? lastError;

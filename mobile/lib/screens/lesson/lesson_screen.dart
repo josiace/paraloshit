@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:provider/provider.dart';
 
-import '../../api/api_client.dart';
 import '../../models/models.dart';
 import '../../providers/app_state.dart';
 import '../quiz/quiz_screen.dart';
