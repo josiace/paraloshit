@@ -109,7 +109,16 @@ mobile/                   Application Flutter
   lib/screens/            Écrans étudiant + écrans admin
 ```
 
-## 4. Tests
+## 4. APK sans rien installer
+
+Chaque push sur `main` (ou via **Actions → Build CodeNaka → Run workflow**) déclenche la compilation automatique :
+
+- ouvre l'onglet **Actions** du dépôt → clique sur le dernier run **Build CodeNaka**
+- télécharge l'artefact **`codenaka-apk`** (APK universel + APK par architecture) ou **`codenaka-web`**
+
+> Les artefacts restent disponibles 90 jours.
+
+## 5. Tests
 
 ```bash
 # Back-end : test de bout en bout de l'API
